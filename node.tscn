@@ -1,0 +1,30 @@
+[gd_scene load_steps=3 format=3 uid="uid://cwdhdmuxtwtel"]
+
+[ext_resource type="FontFile" uid="uid://6op5c3r4lbyi" path="res://ShantellSans-Bold.ttf" id="1_fehc2"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_vye2w"]
+font = ExtResource("1_fehc2")
+
+[node name="Node" type="Node"]
+
+[node name="Showey" type="Label" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -26.5
+offset_right = 26.5
+offset_bottom = 104.0
+grow_horizontal = 2
+scale = Vector2(0.42382, 0.263795)
+theme_override_fonts/font = ExtResource("1_fehc2")
+theme_override_font_sizes/font_size = 75
+label_settings = SubResource("LabelSettings_vye2w")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Showey"]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+scale = Vector2(0.87904, 1.08486)
+theme_override_font_sizes/font_size = 6

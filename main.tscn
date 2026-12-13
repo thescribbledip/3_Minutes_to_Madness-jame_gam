@@ -1,0 +1,215 @@
+[gd_scene load_steps=17 format=3 uid="uid://b4vjlioii4o84"]
+
+[ext_resource type="Script" path="res://GameLoop.gd" id="1_bcuw4"]
+[ext_resource type="AudioStream" uid="uid://cksevbdobkt6a" path="res://CRANK THAT.mp3" id="2_w3pyq"]
+[ext_resource type="Texture2D" uid="uid://bk0v4as1mkxak" path="res://3 minutes assets/MachineNew2.svg" id="3_es4s3"]
+[ext_resource type="Script" path="res://StartButton.gd" id="3_nv71t"]
+[ext_resource type="Texture2D" uid="uid://bofsmuk108uai" path="res://3 minutes assets/Logo.svg" id="4_c3y1p"]
+[ext_resource type="FontFile" uid="uid://6op5c3r4lbyi" path="res://ShantellSans-Bold.ttf" id="4_mgedx"]
+[ext_resource type="PackedScene" uid="uid://bk08k7n4m6xwa" path="res://letters.tscn" id="5_rgsv7"]
+[ext_resource type="Script" path="res://TimeLeft.gd" id="5_y84rv"]
+[ext_resource type="Script" path="res://ShowKey.gd" id="7_6xn7v"]
+[ext_resource type="Script" path="res://Crank.gd" id="7_t8uee"]
+[ext_resource type="Texture2D" uid="uid://x1cjqkgyh2w7" path="res://3 minutes assets/Buttton.svg" id="9_8ntem"]
+[ext_resource type="Texture2D" uid="uid://udl8sus2mkp7" path="res://3 minutes assets/CrankSheet.svg" id="9_e20k5"]
+[ext_resource type="Texture2D" uid="uid://b3kla7wuoex0d" path="res://3 minutes assets/LoseScreen.svg" id="11_yvnuu"]
+[ext_resource type="Texture2D" uid="uid://dcec2mhvvto1g" path="res://3 minutes assets/WinScreen.svg" id="12_q6530"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eb06k"]
+size = Vector2(72, 208)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_83mhe"]
+size = Vector2(1, 131)
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_bcuw4")
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("2_w3pyq")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Machine" type="Sprite2D" parent="."]
+position = Vector2(11.5, -4.49997)
+scale = Vector2(2, 2)
+texture = ExtResource("3_es4s3")
+
+[node name="GameTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+
+[node name="TitleBlack" type="ColorRect" parent="."]
+unique_name_in_owner = true
+offset_left = -630.0
+offset_top = -344.0
+offset_right = 656.0
+offset_bottom = 335.0
+color = Color(0.03, 0.012255, 0.0027, 0.529412)
+
+[node name="Logo" type="Sprite2D" parent="TitleBlack"]
+unique_name_in_owner = true
+position = Vector2(644, 270)
+scale = Vector2(1.24905, 1.24905)
+texture = ExtResource("4_c3y1p")
+
+[node name="LogoLabel" type="Label" parent="TitleBlack/Logo"]
+offset_left = -38.4293
+offset_top = -64.0487
+offset_right = 266.571
+offset_bottom = 190.951
+theme_override_colors/font_color = Color(0, 0.396078, 0.160784, 1)
+theme_override_fonts/font = ExtResource("4_mgedx")
+theme_override_font_sizes/font_size = 40
+text = " Minutes
+of
+ Madness"
+uppercase = true
+
+[node name="TitleText" type="Label" parent="TitleBlack"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -542.5
+offset_top = 49.0
+offset_right = 360.5
+offset_bottom = 186.0
+grow_horizontal = 2
+pivot_offset = Vector2(893, 68)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_mgedx")
+theme_override_font_sizes/font_size = 80
+text = "Can you survive the..."
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Credits" type="Label" parent="TitleBlack"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 527.0
+offset_top = 585.0
+offset_right = 735.0
+offset_bottom = 622.0
+theme_override_fonts/font = ExtResource("4_mgedx")
+theme_override_font_sizes/font_size = 25
+text = "By: scribble_dip"
+
+[node name="TimeLeft" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = 290.0
+offset_top = 87.0
+offset_right = 405.0
+offset_bottom = 177.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_mgedx")
+script = ExtResource("5_y84rv")
+
+[node name="CrankMain" type="Node2D" parent="."]
+script = ExtResource("7_t8uee")
+
+[node name="CrankSprite" type="Sprite2D" parent="CrankMain"]
+unique_name_in_owner = true
+position = Vector2(0, -92)
+scale = Vector2(1.51667, 1.51667)
+texture = ExtResource("9_e20k5")
+hframes = 2
+frame = 1
+
+[node name="CrankArea" type="Area2D" parent="CrankMain"]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CrankMain/CrankArea"]
+position = Vector2(0, -126)
+shape = SubResource("RectangleShape2D_eb06k")
+
+[node name="CrankTimer" type="Timer" parent="CrankMain"]
+unique_name_in_owner = true
+
+[node name="CrankDeadline" type="Timer" parent="CrankMain"]
+unique_name_in_owner = true
+
+[node name="SafeArea" type="Area2D" parent="CrankMain"]
+unique_name_in_owner = true
+position = Vector2(0, 50)
+
+[node name="SafeCol" type="CollisionShape2D" parent="CrankMain/SafeArea"]
+position = Vector2(0, 109)
+shape = SubResource("RectangleShape2D_83mhe")
+
+[node name="StartButton" type="Button" parent="."]
+unique_name_in_owner = true
+z_index = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -106.0
+offset_top = 109.0
+offset_right = 107.0
+offset_bottom = 206.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_mgedx")
+theme_override_font_sizes/font_size = 60
+text = "START"
+icon = ExtResource("9_8ntem")
+icon_alignment = 1
+script = ExtResource("3_nv71t")
+metadata/_edit_use_anchors_ = true
+
+[node name="LetterSystem" parent="." instance=ExtResource("5_rgsv7")]
+
+[node name="ShowKey" type="Label" parent="LetterSystem"]
+unique_name_in_owner = true
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 419.0
+offset_top = -280.0
+offset_right = 459.0
+offset_bottom = -176.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("4_mgedx")
+theme_override_font_sizes/font_size = 70
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("7_6xn7v")
+metadata/_edit_use_anchors_ = true
+
+[node name="LetterTimer" type="Timer" parent="LetterSystem"]
+unique_name_in_owner = true
+autostart = true
+
+[node name="LetterDeadline" type="Timer" parent="LetterSystem"]
+unique_name_in_owner = true
+
+[node name="LoseScreen" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+visible = false
+position = Vector2(11, -4)
+scale = Vector2(2, 2)
+texture = ExtResource("11_yvnuu")
+
+[node name="WinScreen" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+visible = false
+position = Vector2(11, -4)
+scale = Vector2(2, 2)
+texture = ExtResource("12_q6530")
+
+[connection signal="ready" from="." to="CrankMain" method="_on_node_2d_ready"]
+[connection signal="ready" from="." to="LetterSystem/ShowKey" method="_on_node_2d_ready"]
+[connection signal="timeout" from="GameTimer" to="StartButton" method="_on_game_timer_timeout"]
+[connection signal="loss" from="CrankMain" to="StartButton" method="_on_crank_main_loss"]
+[connection signal="input_event" from="CrankMain/CrankArea" to="CrankMain" method="_on_area_2d_input_event"]
+[connection signal="mouse_shape_entered" from="CrankMain/CrankArea" to="CrankMain" method="_on_crank_area_mouse_shape_entered"]
+[connection signal="mouse_shape_exited" from="CrankMain/CrankArea" to="CrankMain" method="_on_crank_area_mouse_shape_exited"]
+[connection signal="timeout" from="CrankMain/CrankTimer" to="CrankMain" method="_on_crank_timer_timeout"]
+[connection signal="timeout" from="CrankMain/CrankDeadline" to="CrankMain" method="_on_crank_deadline_timeout"]
+[connection signal="area_entered" from="CrankMain/SafeArea" to="CrankMain" method="_on_safe_area_area_entered"]
+[connection signal="pressed" from="StartButton" to="CrankMain" method="_on_start_button_pressed"]
+[connection signal="pressed" from="StartButton" to="StartButton" method="_on_pressed"]
+[connection signal="pressed" from="StartButton" to="LetterSystem/ShowKey" method="_on_start_button_pressed"]
+[connection signal="win" from="StartButton" to="StartButton" method="_on_win"]
+[connection signal="loss" from="LetterSystem/ShowKey" to="StartButton" method="_on_show_key_loss"]
+[connection signal="timeout" from="LetterSystem/LetterTimer" to="LetterSystem/ShowKey" method="_on_letter_timer_timeout"]
+[connection signal="timeout" from="LetterSystem/LetterDeadline" to="LetterSystem/ShowKey" method="_on_letter_deadline_timeout"]

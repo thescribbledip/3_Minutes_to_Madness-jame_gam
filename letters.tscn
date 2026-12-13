@@ -1,0 +1,25 @@
+[gd_scene load_steps=2 format=3 uid="uid://bk08k7n4m6xwa"]
+
+[ext_resource type="FontFile" uid="uid://6op5c3r4lbyi" path="res://ShantellSans-Bold.ttf" id="1_ef6sh"]
+
+[node name="LetterSystem" type="Node2D"]
+
+[node name="ShowKey3" type="Label" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -541.0
+offset_right = -501.0
+offset_bottom = 104.0
+grow_horizontal = 2
+scale = Vector2(0.42382, 0.318804)
+theme_override_fonts/font = ExtResource("1_ef6sh")
+theme_override_font_sizes/font_size = 75
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Camera2D3" type="Camera2D" parent="."]
+
+[node name="LetterTimer3" type="Timer" parent="."]
+autostart = true
